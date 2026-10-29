@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data"  # copy this from your notebook
+URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data"
 COLUMNS = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
         "thalach", "exang", "oldpeak", "slope", "ca", "thal", "target"]
 CATEGORICAL = ["sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal"]
@@ -32,6 +32,6 @@ def clean(df):
     df["target"] = df["target"].gt(0).astype(int)
     # 3. convert the category columns from decimals to whole numbers
     df[CATEGORICAL] = df[CATEGORICAL].astype("Int64")
-    # 4. decide what to do with the missing values in ca and thal
+    # 4. drop the 6 rows with missing ca/thal
     df = df.dropna()
     return df
